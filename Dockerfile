@@ -24,10 +24,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app
 
 # Copy compiled binary
-COPY --from=builder /usr/src/app/target/release/rabbit-sse-integrator /app/rabbit-sse-integrator
+COPY --from=builder /usr/src/app/target/release/push_notifications /app/push_notifications
 
 # Expose port
 EXPOSE 8080
+ENV HOST=0.0.0.0
+ENV PORT=8080
+ENV SUBSCRIBER_PROTOCOL=rabbitmq
 
 # Run the binary
-CMD ["./rabbit-sse-integrator"]
+CMD ["./push_notifications"]

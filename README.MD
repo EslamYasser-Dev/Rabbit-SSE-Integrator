@@ -56,8 +56,22 @@ Environment variables:
 
 | Variable       | Description                   | Default |
 |----------------|-------------------------------|---------|
-| `RABBITMQ_URL` | RabbitMQ connection string    | amqp://guest:guest@localhost:5672 |
-| `PORT`         | Server port for SSE endpoint  | 8080    |
+| `HOST` | HTTP bind address | `0.0.0.0` |
+| `PORT` | HTTP and SSE port | `8761` |
+| `SUBSCRIBER_PROTOCOL` | Subscriber: `rabbitmq`, `mqtt`, `kafka`, or `coap` | `rabbitmq` |
+| `RABBITMQ_URL` | RabbitMQ connection string | `amqp://guest:guest@localhost:5672/%2f` |
+| `RABBITMQ_QUEUE` | RabbitMQ source queue | `push_queue` |
+| `MQTT_HOST` | MQTT broker host | `127.0.0.1` |
+| `MQTT_TOPIC` | MQTT subscription topic | `push_notifications` |
+| `MQTT_CLIENT_ID` | MQTT client ID | `rabbit-sse-integrator` |
+| `MQTT_USERNAME` | Optional MQTT username | unset |
+| `MQTT_PASSWORD` | Optional MQTT password | unset |
+| `MQTT_KEEP_ALIVE` | MQTT keep-alive in seconds | `30` |
+| `MQTT_QOS` | MQTT QoS (`0`, `1`, or `2`) | `1` |
+| `KAFKA_BROKERS` | Kafka bootstrap brokers | `127.0.0.1:9092` |
+| `KAFKA_TOPIC` | Kafka source topic | `push_notifications` |
+| `KAFKA_GROUP_ID` | Kafka consumer group | `rabbit-sse-integrator` |
+| `COAP_BIND` | Local CoAP UDP bind address | `0.0.0.0:5683` |
 
 ## 📡 Usage
 
