@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [ "master" ]
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build-test:
     runs-on: ubuntu-latest
@@ -43,8 +47,11 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Set Docker image name
+        run: echo "IMAGE_NAME=ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]'):latest" >> "$GITHUB_ENV"
+
       - name: Build Docker Image
-        run: docker build -t ghcr.io/${{ github.repository }}:latest .
+        run: docker build -t "$IMAGE_NAME" .
 
       # Optional: Push to GitHub Container Registry
       - name: Log in to GitHub Container Registry
@@ -57,4 +64,4 @@ jobs:
 
       - name: Push Docker Image
         if: github.ref == 'refs/heads/master'
-        run: docker push ghcr.io/${{ github.repository }}:latest
+        run: docker push "$IMAGE_NAME"

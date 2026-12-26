@@ -20,7 +20,7 @@ impl NotificationService {
 
     pub async fn run_subscriber<S>(self: Arc<Self>, subscriber: Arc<S>)
     where
-        S: NotificationSubscriberPort + 'static,
+        S: NotificationSubscriberPort + ?Sized + 'static,
     {
         subscriber
             .subscribe(move |notification| {

@@ -5,6 +5,6 @@ use serde_json::Value;
 pub struct PushNotification {
     pub user_id: String,
     pub title: String,
-    pub body: Value,      
+    pub body: Value,
     pub timestamp: u64,
 }
